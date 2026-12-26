@@ -53,7 +53,7 @@ namespace :bump do
   task :ruby do
     replace_in_file "pdq.gemspec", /ruby_version = .*">= (.*)"/ => RubyVersions.lowest
     replace_in_file ".standard.yml", /ruby_version: (.*)/ => RubyVersions.lowest
-    replace_in_file ".github/workflows/ci.yml", /ruby: (\[.+\])/ => RubyVersions.all.inspect
+    replace_in_file ".github/workflows/main.yml", /ruby: (\[.+\])/ => RubyVersions.all.inspect
   end
 
   task :year do
