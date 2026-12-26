@@ -74,7 +74,7 @@ The `pdq_hash` method returns an array containing two elements:
 
 ### Supported Image Formats
 
-Supports any format handled by [image::ImageReader](https://crates.io/crates/image).
+JPEG, PNG, WebP, TIFF, GIF and BMP, decoded by the [image](https://crates.io/crates/image) crate. The format is detected from the file's contents, so the extension doesn't matter.
 
 ## Development
 

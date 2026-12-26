@@ -1,0 +1,24 @@
+# Vendored from https://github.com/fetlife/pdqhash at
+# 5fa4b571bf86db1306886f289844fe2f8980b2a4, which is a fork of
+# https://github.com/darwinium-com/pdqhash.
+#
+# Changes from that revision:
+# - `image` no longer enables its default features. They can't be turned off
+#   from the outside, and pull in codecs for formats we don't decode.
+# - Clippy is turned off, to keep the source the same as upstream's.
+# - The tests, benchmarks, docs and their images have been left out.
+[package]
+name = "pdqhash"
+version = "0.1.1"
+edition = "2018"
+license = "Apache-2.0"
+repository = "https://github.com/darwinium-com/pdqhash"
+description = "Perceptual Hashing, originally designed by Facebook. Identify the same image even after some modifications."
+authors = ["Caleb Moore <cmoore@darwinium.com>"]
+publish = false
+
+[dependencies]
+image = { version = "0.25", default-features = false }
+
+[lints.clippy]
+all = "allow"
