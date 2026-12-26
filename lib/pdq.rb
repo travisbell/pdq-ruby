@@ -5,5 +5,4 @@ require_relative "pdq/pdq"
 
 module Pdq
   class Error < StandardError; end
-  # Your code goes here...
 end
