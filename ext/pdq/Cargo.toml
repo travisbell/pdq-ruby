@@ -10,7 +10,7 @@ publish = false
 crate-type = ["cdylib"]
 
 [dependencies]
-magnus = { version = "0.8.2" }
+magnus = { version = "0.8.2", features = ["rb-sys"] }
 rb-sys = { version = "0.9.128", features = ["stable-api-compiled-fallback"] }
 pdqhash = { git = "https://github.com/fetlife/pdqhash", package = "pdqhash" }
 image = "0.25"
