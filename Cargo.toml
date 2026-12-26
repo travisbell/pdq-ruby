@@ -4,4 +4,8 @@
 
 [workspace]
 members = ["./ext/pdq"]
+exclude = ["./ext/pdq/vendor"]
 resolver = "2"
+
+[profile.release]
+strip = "symbols"

@@ -1,13 +1,12 @@
 # Pdq-ruby
 
-[![Gem Version](https://img.shields.io/gem/v/pdq-ruby)](https://rubygems.org/gems/pdq-ruby)
-[![Gem Downloads](https://img.shields.io/gem/dt/pdq-ruby)](https://www.ruby-toolbox.com/projects/pdq-ruby)
-[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/fetlife/pdq-ruby/ci.yml)](https://github.com/Pezmc/pdq-ruby/actions/workflows/ci.yml)
-[![Code Climate maintainability](https://img.shields.io/codeclimate/maintainability/Pezmc/pdq-ruby)](https://codeclimate.com/github/Pezmc/pdq-ruby)
+[![Gem Version](https://img.shields.io/gem/v/pdq)](https://rubygems.org/gems/pdq)
+[![Gem Downloads](https://img.shields.io/gem/dt/pdq)](https://www.ruby-toolbox.com/projects/pdq)
+[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/fetlife/pdq-ruby/main.yml)](https://github.com/fetlife/pdq-ruby/actions/workflows/main.yml)
 
 ## Description
 
-pdq-ruby is a Ruby gem that provides a convenient wrapper around the PDQ (Photo DNA Quick) hash algorithm implementation. PDQ is a perceptual image hashing algorithm developed by Facebook (now Meta) that generates compact binary fingerprints of images. These fingerprints can be used to:
+pdq-ruby is a Ruby gem that provides a convenient wrapper around the [PDQ](https://github.com/facebook/ThreatExchange/tree/main/pdq) hash algorithm. PDQ is a perceptual image hashing algorithm developed by Facebook (now Meta) that generates compact binary fingerprints of images. These fingerprints can be used to:
 
 - Detect duplicate or near-duplicate images
 - Identify similar images even after modifications
@@ -17,9 +16,10 @@ pdq-ruby is a Ruby gem that provides a convenient wrapper around the PDQ (Photo 
 The gem provides a Ruby-friendly interface to the Rust-based PDQ implementation, making it easy to:
 
 - Generate PDQ hashes from images
-- Compare images for similarity
 - Handle various image formats
-- Process images efficiently with native performance
+- Process images efficiently with native performance, on several threads at once
+
+It doesn't compare hashes. To do that, count the bits that differ between two of them (their Hamming distance). Meta suggests treating 31 or fewer as a match.
 
 This gem is a wrapper of darwinium-com's [pdqhash](https://github.com/darwinium-com/pdqhash) Rust implementation.
 
@@ -40,7 +40,7 @@ bundle install
 Or install it yourself as:
 
 ```bash
-gem install pdq --source https://github.com/fetlife/pdq-ruby.git
+gem install pdq
 ```
 
 ## Usage
@@ -74,7 +74,7 @@ The `pdq_hash` method returns an array containing two elements:
 
 ### Supported Image Formats
 
-Supports any format handled by [image::ImageReader](https://crates.io/crates/image).
+JPEG, PNG, WebP, TIFF, GIF and BMP, decoded by the [image](https://crates.io/crates/image) crate. The format is detected from the file's contents, so the extension doesn't matter.
 
 ## Development
 
