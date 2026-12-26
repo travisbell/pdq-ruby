@@ -10,6 +10,7 @@
 /Gemfile.lock
 /target
 *.bundle
+*.so
 
 .DS_Store
 .rspec_status

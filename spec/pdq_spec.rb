@@ -41,6 +41,19 @@ RSpec.describe Pdq do
     expect(Pdq.pdq_hash(Pathname.new(fixture))).to eq([fixture_hash, 1.0])
   end
 
+  describe "supported formats" do
+    # All made from the same 64x64 image. GIF differs as it's limited to 256 colours.
+    %w[bmp png tiff webp].each do |format|
+      it "hashes #{format}" do
+        expect(Pdq.pdq_hash("spec/fixtures/small.#{format}").first).to eq("31bb4363ce46b8fc71bb6633b14499c46ebb66b3934d985c6cb2678f935d8000")
+      end
+    end
+
+    it "hashes gif" do
+      expect(Pdq.pdq_hash("spec/fixtures/small.gif").first).to eq("31bb01638e44b8fc79bb6633b144994c6ebb66b3934d99586cb267af935d8104")
+    end
+  end
+
   describe "format detection" do
     it "ignores an extension that doesn't match the contents" do
       expect(Pdq.pdq_hash(copy_fixture_to("jpeg.png"))).to eq([fixture_hash, 1.0])
